@@ -183,6 +183,7 @@ public class SettingsActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        Glyphs.init(this);
         super.onCreate(b);
         Clicks.init(this);
         String lang = getIntent().getStringExtra("lang");
