@@ -71,6 +71,7 @@ public final class ControlPanelOverlay {
     }
 
     public static void toggle(Context c) {
+        Glyphs.init(c);
         if (isShowing()) {
             dismiss();
             return;
