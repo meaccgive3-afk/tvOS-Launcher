@@ -66,31 +66,73 @@ public final class Ui {
     }
 
     private static final java.util.Map<String, android.graphics.Typeface> FONTS = new java.util.HashMap<>();
+    private static Boolean SF_PRESENT;
 
     /**
-     * Inter (OFL, bundled): the closest open font to Apple's SF. "display" is Inter Display Bold for
-     * large titles; "regular", "medium", "semibold" for UI and body text.
+     * Apple's SF (San Francisco) is not bundled; its license forbids redistribution. When the owner
+     * drops the files into assets/fonts they take over automatically, one per weight (.ttf or .otf):
+     *   SF-Regular  -> regular UI and body text
+     *   SF-Medium   -> medium emphasis
+     *   SF-SemiBold -> semibold emphasis
+     *   SF-Bold     -> bold and large "display" titles
+     * Until a file is present the bundled Inter faces (OFL, the closest open font to SF) stay in use.
+     * Clock faces ("clock", "clock_duo", "clock_rounded") always keep their own decorative fonts.
      */
     public static android.graphics.Typeface font(Context c, String weight) {
         android.graphics.Typeface t = FONTS.get(weight);
         if (t == null) {
-            String file = weight.equals("clock") ? "Antonio-Light"
-                    : weight.equals("clock_duo") ? "Bahnschrift"
-                    : weight.equals("clock_rounded") ? "VarelaRound-Regular"
-                    : weight.equals("display") ? "InterDisplay-Bold" : weight.equals("medium") ? "Inter-Medium"
-                    : weight.equals("semibold") ? "Inter-SemiBold" : "Inter-Regular";
-            try {
-                t = android.graphics.Typeface.createFromAsset(c.getAssets(), "fonts/" + file + ".ttf");
-            } catch (RuntimeException e) {
-                try {
-                    t = android.graphics.Typeface.createFromAsset(c.getAssets(), "fonts\\" + file + ".ttf");
-                } catch (RuntimeException e2) {
-                    t = android.graphics.Typeface.DEFAULT;
-                }
+            String sf = weight.equals("medium") ? "SF-Medium"
+                    : weight.equals("semibold") ? "SF-SemiBold"
+                    : (weight.equals("display") || weight.equals("bold")) ? "SF-Bold"
+                    : (weight.equals("clock") || weight.equals("clock_duo") || weight.equals("clock_rounded")) ? null
+                    : "SF-Regular";
+            if (sf != null) t = fromAssets(c, sf);
+            if (t == null) {
+                String file = weight.equals("clock") ? "Antonio-Light"
+                        : weight.equals("clock_duo") ? "Bahnschrift"
+                        : weight.equals("clock_rounded") ? "VarelaRound-Regular"
+                        : (weight.equals("display") || weight.equals("bold")) ? "InterDisplay-Bold"
+                        : weight.equals("medium") ? "Inter-Medium"
+                        : weight.equals("semibold") ? "Inter-SemiBold" : "Inter-Regular";
+                t = fromAssets(c, file);
+                if (t == null) t = android.graphics.Typeface.DEFAULT;
             }
             FONTS.put(weight, t);
         }
         return t;
+    }
+
+    /** True once SF-Regular is found in assets/fonts. */
+    public static boolean sfInstalled(Context c) {
+        if (SF_PRESENT == null) SF_PRESENT = fromAssets(c, "SF-Regular") != null;
+        return SF_PRESENT;
+    }
+
+    /**
+     * Drop-in for Typeface.create(family, style): identical platform font until SF is installed,
+     * then the matching SF weight, so every widget follows the owner's font automatically.
+     */
+    public static android.graphics.Typeface sysfont(Context c, String family, int style) {
+        if (sfInstalled(c)) {
+            boolean bold = (style & android.graphics.Typeface.BOLD) != 0;
+            String fam = family == null ? "" : family;
+            String weight = bold ? (fam.contains("light") ? "medium" : "bold")
+                    : fam.contains("medium") ? "medium" : "regular";
+            return font(c, weight);
+        }
+        return android.graphics.Typeface.create(family, style);
+    }
+
+    /** Loads fonts/<name>.ttf or .otf from assets; null when absent. */
+    private static android.graphics.Typeface fromAssets(Context c, String name) {
+        for (String ext : new String[]{".ttf", ".otf"}) {
+            for (String sep : new String[]{"/", "\\"}) {
+                try {
+                    return android.graphics.Typeface.createFromAsset(c.getAssets(), "fonts" + sep + name + ext);
+                } catch (RuntimeException ignored) { }
+            }
+        }
+        return null;
     }
 
     /**
