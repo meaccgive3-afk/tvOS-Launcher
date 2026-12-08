@@ -166,7 +166,7 @@ final class NotesCalendarWidgets {
         TextView countTv = new TextView(host);
         countTv.setTextColor(0xA8FDE047);
         countTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.8f);
-        countTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        countTv.setTypeface(Ui.sysfont(countTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         countTv.setSingleLine(true);
         head.addView(countTv);
 
@@ -227,7 +227,7 @@ final class NotesCalendarWidgets {
                 rowTv.setText(line);
                 rowTv.setTextColor(isDone ? 0x7AFFFFFF : 0xF2FFFFFF);
                 rowTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
-                rowTv.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+                rowTv.setTypeface(Ui.sysfont(rowTv.getContext(), "sans-serif", Typeface.NORMAL));
                 rowTv.setSingleLine(true);
                 rowTv.setEllipsize(TextUtils.TruncateAt.END);
                 if (isDone) rowTv.setPaintFlags(rowTv.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
