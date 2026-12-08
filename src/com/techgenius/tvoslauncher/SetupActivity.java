@@ -58,6 +58,7 @@ public class SetupActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        Glyphs.init(this);
         super.onCreate(b);
         Clicks.init(this);
         root = new FrameLayout(this);
