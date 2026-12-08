@@ -1466,7 +1466,7 @@ final class AdbWifi {
         // Live NSD discovery & overlay readiness banner
         final TextView scanTv = new TextView(c);
         scanTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        scanTv.setTypeface(Typeface.DEFAULT_BOLD);
+        scanTv.setTypeface(Ui.sysfont(c, "sans-serif", Typeface.BOLD));
         scanTv.setTextColor(canShowPairingOverlay(c) ? 0xFF4ADE80 : 0xFF93C5FD);
         scanTv.setPadding(dp12, dp8, dp12, dp8);
         GradientDrawable scanBg = new GradientDrawable();
