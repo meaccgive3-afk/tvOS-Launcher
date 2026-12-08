@@ -130,6 +130,7 @@ public final class RecentAppsOverlay {
     }
 
     public static void toggle(Context c) {
+        Glyphs.init(c);
         if (isShowing()) {
             dismiss();
             return;
