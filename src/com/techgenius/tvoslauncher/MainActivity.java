@@ -269,6 +269,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle b) {
+        Glyphs.init(this);
         super.onCreate(b);
         MainActivity prev = activeInstance;
         if (prev != null && prev != this && !prev.isFinishing()) {
