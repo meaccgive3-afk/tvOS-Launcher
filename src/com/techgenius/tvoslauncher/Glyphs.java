@@ -7,19 +7,97 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.util.LruCache;
 
-/** SF Symbols\u2013style line glyphs for Control Center, drawn in code (no image assets). */
+/**
+ * SF Symbols\u2013style line glyphs for Control Center, drawn in code (no image assets).
+ * Apple's SF Symbols files are not bundled; their license forbids redistribution. When the owner
+ * drops PNG exports into assets/symbols they take over automatically: name each file after the
+ * internal glyph (wifi.png, gear.png, search.png, power.png, check.png, ...) or after Apple's
+ * symbol name (magnifyingglass.png, gearshape.png, checkmark.png, ...) for the aliased ones.
+ * PNGs are treated as templates: scaled to the requested size and tinted the requested color.
+ * Until a file is present the code-drawn glyph below stays in use.
+ */
 final class Glyphs {
     private static final LruCache<String, Bitmap> CACHE = new LruCache<>(160);
+    private static android.content.res.AssetManager ASSETS;
+
+    /** Apple's symbol names for glyphs whose internal name differs. */
+    private static final java.util.Map<String, String> APPLE_NAMES = new java.util.HashMap<>();
+    static {
+        APPLE_NAMES.put("gear", "gearshape");
+        APPLE_NAMES.put("search", "magnifyingglass");
+        APPLE_NAMES.put("check", "checkmark");
+        APPLE_NAMES.put("check_on", "checkmark.circle.fill");
+        APPLE_NAMES.put("check_off", "circle");
+        APPLE_NAMES.put("check_off_dark", "circle");
+        APPLE_NAMES.put("house", "house.fill");
+        APPLE_NAMES.put("person", "person.fill");
+        APPLE_NAMES.put("globe", "globe");
+        APPLE_NAMES.put("moon", "moon.fill");
+        APPLE_NAMES.put("bolt", "bolt.fill");
+        APPLE_NAMES.put("cloud", "cloud.fill");
+        APPLE_NAMES.put("mic", "mic.fill");
+        APPLE_NAMES.put("trash", "trash");
+        APPLE_NAMES.put("timer", "timer");
+        APPLE_NAMES.put("info", "info.circle");
+        APPLE_NAMES.put("chevron", "chevron.right");
+        APPLE_NAMES.put("more", "ellipsis");
+        APPLE_NAMES.put("refresh", "arrow.clockwise");
+        APPLE_NAMES.put("pin", "pin.fill");
+        APPLE_NAMES.put("shield", "shield.fill");
+        APPLE_NAMES.put("sliders", "slider.horizontal.3");
+        APPLE_NAMES.put("gamepad", "gamecontroller.fill");
+        APPLE_NAMES.put("remote", "appletvremote.gen1.fill");
+        APPLE_NAMES.put("recents", "rectangle.stack");
+        APPLE_NAMES.put("apps", "square.grid.2x2.fill");
+        APPLE_NAMES.put("shelf", "rectangle.on.rectangle");
+        APPLE_NAMES.put("scene", "photo");
+        APPLE_NAMES.put("update", "arrow.triangle.2.circlepath");
+        APPLE_NAMES.put("updown", "chevron.up.chevron.down");
+        APPLE_NAMES.put("accessibility", "accessibility");
+        APPLE_NAMES.put("ambient", "moon.stars.fill");
+        APPLE_NAMES.put("bluetooth", "bluetooth");
+        APPLE_NAMES.put("audio", "speaker.wave.2.fill");
+        APPLE_NAMES.put("displayport", "display");
+        APPLE_NAMES.put("hdmi", "display");
+        APPLE_NAMES.put("av", "display");
+        APPLE_NAMES.put("vga", "display");
+        APPLE_NAMES.put("scart", "display");
+        APPLE_NAMES.put("svideo", "display");
+        APPLE_NAMES.put("component", "display");
+        APPLE_NAMES.put("usb", "cable.connector");
+        APPLE_NAMES.put("antenna", "antenna.radiowaves.left.and.right");
+        APPLE_NAMES.put("ethernet", "network");
+        APPLE_NAMES.put("input", "rectangle.connected.to.line.below");
+        APPLE_NAMES.put("present", "play.rectangle.fill");
+        APPLE_NAMES.put("controls", "switch.2");
+        APPLE_NAMES.put("power", "power");
+        APPLE_NAMES.put("wifi", "wifi");
+    }
 
     private Glyphs() { }
 
+    /** Call once from any Activity or overlay entry point so symbols can load from assets/symbols. */
+    static void init(android.content.Context c) {
+        if (c != null && ASSETS == null) ASSETS = c.getApplicationContext().getAssets();
+    }
+
     static Bitmap get(String name, int s, int color) {
         if (s <= 0) s = 1;
-        String key = name + ':' + s + ':' + color;
+        boolean canLoad = ASSETS != null;
+        String key = (canLoad ? "a:" : "c:") + name + ':' + s + ':' + color;
         synchronized (CACHE) {
             Bitmap cached = CACHE.get(key);
             if (cached != null && !cached.isRecycled()) {
                 return cached;
+            }
+        }
+        if (canLoad) {
+            Bitmap asset = loadSymbol(name, s, color);
+            if (asset != null) {
+                synchronized (CACHE) {
+                    CACHE.put(key, asset);
+                }
+                return asset;
             }
         }
         Bitmap b = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
@@ -569,5 +647,30 @@ final class Glyphs {
             CACHE.put(key, b);
         }
         return b;
+    }
+
+    /** Loads assets/symbols/<name>.png (or the Apple-named alias), scaled and tinted; null when absent. */
+    private static Bitmap loadSymbol(String name, int s, int color) {
+        String alias = APPLE_NAMES.get(name);
+        String[] candidates = alias == null || alias.equals(name)
+                ? new String[]{name} : new String[]{name, alias};
+        for (String n : candidates) {
+            String path = "symbols/" + n + ".png";
+            Bitmap srcBmp = null;
+            try {
+                java.io.InputStream in = ASSETS.open(path);
+                srcBmp = android.graphics.BitmapFactory.decodeStream(in);
+                in.close();
+            } catch (Exception ignored) { }
+            if (srcBmp == null) continue;
+            Bitmap out = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
+            Canvas cv = new Canvas(out);
+            Paint tp = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
+            tp.setColorFilter(new android.graphics.PorterDuffColorFilter(color, android.graphics.PorterDuff.Mode.SRC_IN));
+            cv.drawBitmap(srcBmp, null, new RectF(0, 0, s, s), tp);
+            srcBmp.recycle();
+            return out;
+        }
+        return null;
     }
 }
