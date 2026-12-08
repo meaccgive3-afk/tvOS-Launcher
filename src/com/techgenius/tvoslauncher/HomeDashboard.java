@@ -1779,7 +1779,7 @@ public final class HomeDashboard {
         final TextView nextPrayerTv = new TextView(host);
         nextPrayerTv.setTextColor(Color.WHITE);
         nextPrayerTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        nextPrayerTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        nextPrayerTv.setTypeface(Ui.sysfont(nextPrayerTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         nextPrayerTv.setSingleLine(true);
         nextPrayerTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams nplp = new LinearLayout.LayoutParams(
@@ -1842,14 +1842,14 @@ public final class HomeDashboard {
                     lbl.setText(shortName);
                     lbl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8f);
                     lbl.setTextColor(isNext ? 0xFF34D399 : 0x77FFFFFF);
-                    lbl.setTypeface(Typeface.create("sans-serif", isNext ? Typeface.BOLD : Typeface.NORMAL));
+                    lbl.setTypeface(Ui.sysfont(lbl.getContext(), "sans-serif", isNext ? Typeface.BOLD : Typeface.NORMAL));
                     cell.addView(lbl);
 
                     TextView tm = new TextView(host);
                     tm.setText(times[i]);
                     tm.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f);
                     tm.setTextColor(isNext ? Color.WHITE : 0xAAFFFFFF);
-                    tm.setTypeface(Typeface.create("sans-serif-medium", isNext ? Typeface.BOLD : Typeface.NORMAL));
+                    tm.setTypeface(Ui.sysfont(tm.getContext(), "sans-serif-medium", isNext ? Typeface.BOLD : Typeface.NORMAL));
                     cell.addView(tm);
 
                     strip.addView(cell, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -1902,7 +1902,7 @@ public final class HomeDashboard {
         final TextView badgeTv = new TextView(host);
         badgeTv.setTextColor(0xFF34D399);
         badgeTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f);
-        badgeTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        badgeTv.setTypeface(Ui.sysfont(badgeTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         head.addView(badgeTv);
 
         col.addView(head, new LinearLayout.LayoutParams(
@@ -1984,7 +1984,7 @@ public final class HomeDashboard {
                     teams.setText(prefix + m.homeTeam + " - " + m.awayTeam);
                     teams.setTextColor(m.isFav ? 0xFFFDE047 : Color.WHITE);
                     teams.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.2f);
-                    teams.setTypeface(Typeface.create("sans-serif-medium", i == 0 ? Typeface.BOLD : Typeface.NORMAL));
+                    teams.setTypeface(Ui.sysfont(teams.getContext(), "sans-serif-medium", i == 0 ? Typeface.BOLD : Typeface.NORMAL));
                     teams.setSingleLine(true);
                     teams.setEllipsize(TextUtils.TruncateAt.END);
                     r.addView(teams, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -2007,7 +2007,7 @@ public final class HomeDashboard {
                         right.setTextColor(0x99FFFFFF);
                     }
                     right.setTextSize(TypedValue.COMPLEX_UNIT_SP, 9.8f);
-                    right.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                    right.setTypeface(Ui.sysfont(right.getContext(), "sans-serif-medium", Typeface.BOLD));
                     LinearLayout.LayoutParams scLp = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     scLp.leftMargin = dp(host, 5);
@@ -2092,7 +2092,7 @@ public final class HomeDashboard {
         final TextView titleTv = new TextView(host);
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        titleTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        titleTv.setTypeface(Ui.sysfont(titleTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         titleTv.setMaxLines(2);
         titleTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams ttlp = new LinearLayout.LayoutParams(
@@ -2260,7 +2260,7 @@ public final class HomeDashboard {
         final TextView tempTv = new TextView(host);
         tempTv.setTextColor(Color.WHITE);
         tempTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
-        tempTv.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
+        tempTv.setTypeface(Ui.sysfont(tempTv.getContext(), "sans-serif-light", Typeface.BOLD));
         tempTv.setSingleLine(true);
         tCol.addView(tempTv);
 
@@ -2312,7 +2312,7 @@ public final class HomeDashboard {
         final TextView tomTempTv = new TextView(host);
         tomTempTv.setTextColor(Color.WHITE);
         tomTempTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16.5f);
-        tomTempTv.setTypeface(Typeface.create("sans-serif-light", Typeface.BOLD));
+        tomTempTv.setTypeface(Ui.sysfont(tomTempTv.getContext(), "sans-serif-light", Typeface.BOLD));
         tomTempTv.setSingleLine(true);
         tomTCol.addView(tomTempTv);
 
@@ -2502,7 +2502,7 @@ public final class HomeDashboard {
         final TextView badgeTv = new TextView(host);
         badgeTv.setTextColor(0xFF4ADE80);
         badgeTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 8.5f);
-        badgeTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        badgeTv.setTypeface(Ui.sysfont(badgeTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         head.addView(badgeTv);
 
         col.addView(head, new LinearLayout.LayoutParams(
@@ -2548,7 +2548,7 @@ public final class HomeDashboard {
                         + "   vs   " + m.team2 + (m.score2.isEmpty() ? "" : ("  " + m.score2)));
                 t1.setTextColor(Color.WHITE);
                 t1.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11.2f);
-                t1.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                t1.setTypeface(Ui.sysfont(t1.getContext(), "sans-serif-medium", Typeface.BOLD));
                 t1.setSingleLine(true);
                 t1.setEllipsize(TextUtils.TruncateAt.END);
                 rowsBox.addView(t1);
@@ -2870,7 +2870,7 @@ public final class HomeDashboard {
         final TextView headlineTv = new TextView(host);
         headlineTv.setTextColor(Color.WHITE);
         headlineTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f);
-        headlineTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        headlineTv.setTypeface(Ui.sysfont(headlineTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         headlineTv.setMaxLines(2);
         headlineTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams hllp = new LinearLayout.LayoutParams(
@@ -3029,7 +3029,7 @@ public final class HomeDashboard {
         final TextView titleTv = new TextView(host);
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        titleTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        titleTv.setTypeface(Ui.sysfont(titleTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         titleTv.setMaxLines(2);
         titleTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams ttlp = new LinearLayout.LayoutParams(
@@ -3123,7 +3123,7 @@ public final class HomeDashboard {
                 + (pd.city != null && !pd.city.isEmpty() ? (" — " + pd.city) : ""));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         int[] next = computeNextPrayer(pd);
@@ -3161,14 +3161,14 @@ public final class HomeDashboard {
             nl.setText(labels[i]);
             nl.setTextColor(hi ? 0xFF34D399 : Color.WHITE);
             nl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
-            nl.setTypeface(Typeface.create("sans-serif-medium", hi ? Typeface.BOLD : Typeface.NORMAL));
+            nl.setTypeface(Ui.sysfont(nl.getContext(), "sans-serif-medium", hi ? Typeface.BOLD : Typeface.NORMAL));
             r.addView(nl, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             TextView tl = new TextView(host);
             tl.setText(times[i]);
             tl.setTextColor(Color.WHITE);
             tl.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-            tl.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            tl.setTypeface(Ui.sysfont(tl.getContext(), "sans-serif-medium", Typeface.BOLD));
             r.addView(tl);
             table.addView(r, rlp);
         }
@@ -3232,7 +3232,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_prayer_times_location_01fe75));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         final Runnable applyAndReopen = new Runnable() {
@@ -3403,7 +3403,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_dash_football));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         headerRow.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
         TextView refreshPill = createActionPill(host, "↻ " + I18n.resourceString(host, R.string.text_refresh));
@@ -3544,7 +3544,7 @@ public final class HomeDashboard {
                     lgBadge.setText(m.leagueName);
                     lgBadge.setTextColor(0x99FFFFFF);
                     lgBadge.setTextSize(TypedValue.COMPLEX_UNIT_SP, 10.5f);
-                    lgBadge.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                    lgBadge.setTypeface(Ui.sysfont(lgBadge.getContext(), "sans-serif-medium", Typeface.BOLD));
                     LinearLayout.LayoutParams lglp = new LinearLayout.LayoutParams(
                             ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                     lglp.rightMargin = dp(host, 8);
@@ -3564,7 +3564,7 @@ public final class HomeDashboard {
                 tms.setText((m.isFav ? "★ " : "") + m.homeTeam + "  vs  " + m.awayTeam);
                 tms.setTextColor(m.isFav ? 0xFFFDE047 : Color.WHITE);
                 tms.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
-                tms.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                tms.setTypeface(Ui.sysfont(tms.getContext(), "sans-serif-medium", Typeface.BOLD));
                 tms.setSingleLine(true);
                 tms.setEllipsize(TextUtils.TruncateAt.END);
                 row.addView(tms, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -3586,7 +3586,7 @@ public final class HomeDashboard {
                 st.setText(scoreStr);
                 st.setTextColor(m.isLive ? 0xFF4ADE80 : 0xCCFFFFFF);
                 st.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-                st.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+                st.setTypeface(Ui.sysfont(st.getContext(), "sans-serif-medium", Typeface.BOLD));
                 row.addView(st);
 
                 row.setOnClickListener(new View.OnClickListener() {
@@ -3622,7 +3622,7 @@ public final class HomeDashboard {
         title.setText("★ " + I18n.resourceString(host, R.string.text_football_fav_teams));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 19f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         // Custom team input row
@@ -3724,7 +3724,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_live_cricket_scores));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         LinearLayout col = new LinearLayout(host);
@@ -3777,7 +3777,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_live_news_headlines));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         LinearLayout col = new LinearLayout(host);
@@ -3818,7 +3818,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_top_movies_web_series));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         LinearLayout col = new LinearLayout(host);
@@ -3866,7 +3866,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_dash_latest_releases));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         panel.addView(title);
 
         LinearLayout col = new LinearLayout(host);
@@ -4036,7 +4036,7 @@ public final class HomeDashboard {
         final TextView titleTv = new TextView(host);
         titleTv.setTextColor(Color.WHITE);
         titleTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
-        titleTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        titleTv.setTypeface(Ui.sysfont(titleTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         titleTv.setMaxLines(2);
         titleTv.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout.LayoutParams ttlp = new LinearLayout.LayoutParams(
@@ -4149,7 +4149,7 @@ public final class HomeDashboard {
         title.setText(f.title);
         title.setTextColor(0xFFF4F4F6);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         col.addView(title);
@@ -4193,7 +4193,7 @@ public final class HomeDashboard {
         title.setText(I18n.resourceString(host, R.string.text_dash_now_in_cinemas));
         title.setTextColor(Color.WHITE);
         title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20f);
-        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        title.setTypeface(Ui.sysfont(title.getContext(), "sans-serif-medium", Typeface.BOLD));
         title.setPadding(dp(host, 10), 0, dp(host, 10), 0);
         panel.addView(title);
 
@@ -4418,7 +4418,7 @@ public final class HomeDashboard {
         tv.setText(text);
         tv.setTextColor(0xFFF4F4F6);
         tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        tv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        tv.setTypeface(Ui.sysfont(tv.getContext(), "sans-serif-medium", Typeface.BOLD));
         tv.setPadding(dp(c, 16), dp(c, 10), dp(c, 16), dp(c, 10));
         tv.setFocusable(true);
         tv.setClickable(true);
@@ -4488,7 +4488,7 @@ public final class HomeDashboard {
 
             textPaint.setColor(Color.WHITE);
             textPaint.setTextAlign(android.graphics.Paint.Align.CENTER);
-            textPaint.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+            textPaint.setTypeface(Ui.sysfont(c, "sans-serif-medium", Typeface.BOLD));
             textPaint.setTextSize(TypedValue.applyDimension(
                     TypedValue.COMPLEX_UNIT_SP, 11.5f, c.getResources().getDisplayMetrics()));
         }
@@ -4614,7 +4614,7 @@ public final class HomeDashboard {
         final TextView usageTv = new TextView(host);
         usageTv.setTextColor(Color.WHITE);
         usageTv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        usageTv.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        usageTv.setTypeface(Ui.sysfont(usageTv.getContext(), "sans-serif-medium", Typeface.BOLD));
         usageTv.setSingleLine(true);
         usageTv.setEllipsize(TextUtils.TruncateAt.END);
         infoCol.addView(usageTv);
