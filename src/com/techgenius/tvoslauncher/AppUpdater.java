@@ -452,7 +452,7 @@ public final class AppUpdater {
         titleTv.setText(I18n.resourceString(activity, R.string.text_update_available) + " — v" + latestVersion);
         titleTv.setTextColor(0xFFFFFFFF);
         titleTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 20);
-        titleTv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+        titleTv.setTypeface(Ui.sysfont(titleTv.getContext(), "sans-serif-medium", android.graphics.Typeface.BOLD));
         card.addView(titleTv);
 
         android.widget.TextView msgTv = new android.widget.TextView(activity);
@@ -463,7 +463,7 @@ public final class AppUpdater {
                 cur, latestVersion, modeNote));
         msgTv.setTextColor(0xCCFFFFFF);
         msgTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
-        msgTv.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+        msgTv.setTypeface(Ui.sysfont(msgTv.getContext(), "sans-serif", android.graphics.Typeface.NORMAL));
         msgTv.setLineSpacing(0f, 1.18f);
         android.widget.LinearLayout.LayoutParams msgLp = new android.widget.LinearLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.MATCH_PARENT,
@@ -552,7 +552,7 @@ public final class AppUpdater {
         titleTv.setText(I18n.resourceString(activity, R.string.message_update_changelog, latestVersion));
         titleTv.setTextColor(0xFFFFFFFF);
         titleTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 19);
-        titleTv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+        titleTv.setTypeface(Ui.sysfont(titleTv.getContext(), "sans-serif-medium", android.graphics.Typeface.BOLD));
         card.addView(titleTv);
 
         android.widget.ScrollView scroll = new android.widget.ScrollView(activity);
@@ -564,7 +564,7 @@ public final class AppUpdater {
         bodyTv.setText(bodyText);
         bodyTv.setTextColor(0xDDFFFFFF);
         bodyTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
-        bodyTv.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+        bodyTv.setTypeface(Ui.sysfont(bodyTv.getContext(), "sans-serif", android.graphics.Typeface.NORMAL));
         bodyTv.setLineSpacing(0f, 1.18f);
         int sPad = Math.round(12 * d);
         bodyTv.setPaddingRelative(sPad, sPad, sPad, sPad);
@@ -634,7 +634,7 @@ public final class AppUpdater {
         android.widget.TextView btn = new android.widget.TextView(c);
         btn.setText(label);
         btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
-        btn.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+        btn.setTypeface(Ui.sysfont(btn.getContext(), "sans-serif-medium", android.graphics.Typeface.BOLD));
         btn.setGravity(android.view.Gravity.CENTER);
         btn.setPaddingRelative(Math.round(22 * d), Math.round(11 * d), Math.round(22 * d), Math.round(11 * d));
         btn.setFocusable(true);
@@ -962,13 +962,13 @@ public final class AppUpdater {
                 : I18n.resourceString(activity, R.string.update_manual_title, version));
         titleTv.setTextColor(0xFFFFFFFF);
         titleTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 20);
-        titleTv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.BOLD));
+        titleTv.setTypeface(Ui.sysfont(titleTv.getContext(), "sans-serif-medium", android.graphics.Typeface.BOLD));
         card.addView(titleTv);
 
         android.widget.TextView msgTv = new android.widget.TextView(activity);
         msgTv.setTextColor(0xCCFFFFFF);
         msgTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 14);
-        msgTv.setTypeface(android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.NORMAL));
+        msgTv.setTypeface(Ui.sysfont(msgTv.getContext(), "sans-serif", android.graphics.Typeface.NORMAL));
         msgTv.setLineSpacing(0f, 1.2f);
         android.widget.LinearLayout.LayoutParams msgLp = new android.widget.LinearLayout.LayoutParams(
                 android.view.ViewGroup.LayoutParams.MATCH_PARENT,
@@ -980,7 +980,7 @@ public final class AppUpdater {
         android.widget.TextView statusTv = new android.widget.TextView(activity);
         statusTv.setTextColor(0xFFFFD166);
         statusTv.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 13);
-        statusTv.setTypeface(android.graphics.Typeface.create("sans-serif-medium", android.graphics.Typeface.NORMAL));
+        statusTv.setTypeface(Ui.sysfont(statusTv.getContext(), "sans-serif-medium", android.graphics.Typeface.NORMAL));
         statusTv.setLineSpacing(0f, 1.15f);
         statusTv.setVisibility(android.view.View.GONE);
         android.widget.LinearLayout.LayoutParams statusLp = new android.widget.LinearLayout.LayoutParams(
